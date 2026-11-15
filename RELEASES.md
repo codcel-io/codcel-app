@@ -5,6 +5,46 @@ For binary downloads, see the [README](./README.md) or visit the [releases page]
 
 ---
 
+## release-0.1.10
+_The "right time, right place" release._
+
+Codcel Desktop 0.1.10 makes results come out right wherever and whenever your model runs. Generated code can now format numbers, dates, currencies and errors for **77 locales**. `NOW()` and `TODAY()` read **local time** instead of UTC, and workbooks saved with Excel's **1904 date system** are now read correctly. Before, every date in a 1904 workbook was four years out.
+
+### New Features
+- **Locale settings** — Pick a locale such as `de-DE` in Settings, and the language, region, separators and currency symbol are set in one go. `TEXT` outputs month and day names in that language, `DOLLAR` puts the currency symbol where the locale does (`1.234,56 €`), and error values can read `#WERT!` or `#VALEUR!`.
+- **Timezone setting** — `NOW()` and `TODAY()` follow the timezone you choose, or the machine's local zone if you leave it blank, which is what Excel does.
+- **1904 date system support** — A new **Date System** setting (Automatic / 1900 Windows / 1904 Mac) reads the date system from the workbook by default, or lets you force one. 1904 workbooks are converted correctly as they are loaded.
+- **New functions** — `HSTACK`, `VSTACK`, `ISLOGICAL` and `PERCENTOF`.
+
+### Improvements
+- **More accurate numbers** — `SUM` uses compensated summation, so long columns with very large and very small values no longer drift from Excel's total. The rate functions (`IRR`, `XIRR`, `RATE`, `YIELD` and others) share one method for finding the answer, and the normal-distribution family shares one implementation. `VLOOKUP` and `HLOOKUP` handle wildcards, letter case and approximate matching the way Excel does.
+- **More robust engines** — A malformed input now returns an error instead of crashing the generated program.
+- **Better generated projects** — Generated servers keep the workbook's rounding and date settings when they format a response in the caller's language. WebAssembly builds are smaller, and Dioxus web projects build again on macOS.
+- All new settings are translated into all ten app languages.
+
+[Download release-0.1.10 →](https://github.com/codcel-io/codcel-app/releases/tag/release-0.1.10)
+
+---
+
+## release-0.1.9
+_The "open, published & reproducible" release._
+
+Codcel Desktop 0.1.9 adds a review step for your workbook's inputs and outputs. The calculation engines are now published on crates.io under a permissive open-source licence.
+
+### New Features
+- **Inputs & Outputs view** — A new step between Business Specs and Generate Project lists every input and output the generated code will expose. You can include or exclude each one, rename it, and set an input to Required, Default or Extra, all without editing the spreadsheet.
+- **Auto-detect** — Suggests inputs and outputs for cells that aren't marked yet. Your existing `*I*` / `*O*` markers always take priority. Selections are saved to `codcel-io.toml` in the project folder.
+- **Engines on crates.io** — Generated Rust projects depend on exact, published engine versions, so they build without git access and their results can't change when someone runs `cargo update`.
+
+### Improvements
+- **MIT OR Apache-2.0** — The four engine crates are relicensed with no commercial carve-outs.
+- **Up-to-date packages** — Generated projects use current dependency versions, including Dioxus 0.7.10 and jni 0.22.
+- **Fixed sharded Parquet tables** — Queries on Parquet tables split across several files now assemble their rows correctly.
+
+[Download release-0.1.9 →](https://github.com/codcel-io/codcel-app/releases/tag/release-0.1.9)
+
+---
+
 ## release-0.1.8
 _The "work with whole tables" release._
 

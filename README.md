@@ -1,13 +1,37 @@
-# Codcel Desktop — Downloads
+<p align="center">
+  <a href="https://codcel.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/codcel-io/codcel-calculation-engine/refs/tags/release-0.1.9/assets/codcel-logo-lockup-dark.svg">
+      <img src="https://raw.githubusercontent.com/codcel-io/codcel-calculation-engine/refs/tags/release-0.1.9/assets/codcel-logo-lockup.svg" alt="Codcel" width="300">
+    </picture>
+  </a>
+</p>
 
-  Turn Excel into real code in minutes.
+<h3 align="center">Run your calculation engine in production. Not in a spreadsheet.</h3>
 
-  Codcel Desktop is the application for **Codcel**, the platform that converts Excel spreadsheets into production-ready code in multiple
-  languages — including Rust, Python, Java, C#, JavaScript/TypeScript, Go, Swift, and more.
+<p align="center">
+  Codcel turns mission-critical Excel models, and the VBA functions inside them,<br>
+  into tested, production-grade Rust, Java, Python, C#, Go and more.<br>
+  Your experts keep Excel. Your engineers get real code they own.
+</p>
 
-  Learn more at 👉 https://codcel.io
+<p align="center">
+  <a href="https://github.com/codcel-io/codcel-app/releases/latest"><b>Download Codcel Desktop</b></a> ·
+  <a href="https://codcel.io/en/quickstart">Quick start</a> ·
+  <a href="https://docs.codcel.io/">Docs</a> ·
+  <a href="https://codcel.io/en/pricing">Pricing</a> ·
+  <a href="https://codcel.io">codcel.io</a>
+</p>
 
-  This repository hosts the **official binary releases** of Codcel Desktop for macOS, Windows, and Linux.
+<p align="center">
+  <a href="https://codcel.io">
+    <img src="https://codcel.io/images/codcel_business_hero.webp" alt="An Excel pricing model on a laptop becomes a running Rust pricing service with passing tests" width="820">
+  </a>
+</p>
+
+# Codcel Desktop: Downloads
+
+  This repository hosts the **official binary releases** of Codcel Desktop for macOS, Windows, and Linux. Free for personal use.
 
   ---
 

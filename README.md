@@ -71,23 +71,47 @@
 
   ## macOS
 
-  Depending on your security settings, macOS may block the application because it is not yet notarized.
+  Codcel Desktop is not yet signed with an Apple Developer ID or notarized by Apple, so macOS blocks it the first time you
+  open it. The app itself is fine: you only need to tell macOS once that you trust it.
 
   ### macOS Installation Steps
 
   1. Download the appropriate `.dmg` file (Apple Silicon or Intel).
-  2. Open the `.dmg` and drag **Codcel Desktop.app** to **Applications**.
-  3. If macOS shows a warning:
-     “Codcel Desktop can’t be opened because Apple cannot check it for malicious software.”
+  2. Open the `.dmg` and drag **Codcel.app** to **Applications**.
+  3. Open **Codcel** from **Applications**. If macOS blocks it, follow the steps below for the message you see.
 
-     Do this:
-     1. Open **System Settings → Privacy & Security**
-     2. Scroll down to “Security”
-     3. Click **Allow Anyway**
-     4. Now right-click **Codcel Desktop.app** → **Open**
-     5. Confirm “Open” when prompted
+  #### “Codcel” is damaged and can’t be opened. You should move it to the Bin.
 
-  After this, macOS will trust the app and you can launch it normally.
+  This is the usual message on Apple Silicon Macs. The app is **not** damaged: macOS shows this for any downloaded app that
+  isn't notarized. There is no “Open Anyway” button for this message, so you need to use Terminal:
+
+  1. Click **Cancel** (not “Move to Bin”).
+  2. Open **Terminal** (Applications → Utilities → Terminal).
+  3. Paste this command and press Return:
+
+     ```bash
+     xattr -dr com.apple.quarantine /Applications/Codcel.app
+     ```
+
+  4. Open **Codcel** again. It will now start normally.
+
+  The command removes the “downloaded from the internet” flag that your browser added to the app. It doesn't change any
+  security settings on your Mac.
+
+  #### “Codcel” Not Opened / Apple could not verify “Codcel” is free of malware
+
+  1. Click **Done** (not “Move to Bin”).
+  2. Open **System Settings → Privacy & Security**.
+  3. Scroll down to the **Security** section. Below “Allow applications from” you'll see a message that “Codcel” was
+     blocked, with an **Open Anyway** button. (It only appears for about an hour after you tried to open the app. If you
+     don't see it, open the app again first.)
+  4. Click **Open Anyway** and enter your Mac password if asked.
+  5. Click **Open Anyway** in the dialog that follows.
+
+  Alternatively, the Terminal command in the previous section works for this message too.
+
+  After either fix, macOS remembers your choice and you can launch Codcel normally. You'll need to repeat it after
+  installing a new version.
 
   ### Keychain Access Prompt on Updates
 

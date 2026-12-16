@@ -14,14 +14,14 @@
   ## 🚀 Latest Downloads
 
   ### Windows
-  - 👉 [Download x64](https://github.com/codcel-io/codcel-app/releases/tag/release-0.1.10)
+  - 👉 [Download x64](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
 
   ### macOS
-  - 👉 [Download for Apple Silicon (M1/M2/M3/M4..)](https://github.com/codcel-io/codcel-app/releases/tag/release-0.1.10)
-  - 👉 [Download for Intel](https://github.com/codcel-io/codcel-app/releases/tag/release-0.1.10)
+  - 👉 [Download for Apple Silicon (M1/M2/M3/M4..)](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
+  - 👉 [Download for Intel](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
 
   ### Linux
-  Linux builds are coming soon.
+  - 👉 [Download x64 (AppImage, .deb or .rpm)](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
 
   📝 See [RELEASES.md](./RELEASES.md) for what's new in each version.
 

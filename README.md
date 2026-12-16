@@ -95,34 +95,41 @@
   ### Ubuntu / Debian (.deb)
 
   1. Download `codcel_0.2.0_amd64.deb`.
-  2. Install the libraries Codcel needs, then the package. Run these in a terminal from the folder that contains the file:
+  2. Install it. Run these in a terminal from the folder that contains the file:
 
      ```bash
      sudo apt update
-     sudo apt install libwebkit2gtk-4.1-0 libxdo3
      sudo apt install ./codcel_0.2.0_amd64.deb
      ```
 
-     Keep the `./` in front of the file name: without it, `apt` searches its online repositories for a package
-     called `codcel_0.2.0_amd64.deb` and fails.
+     `apt` also installs the libraries Codcel needs (such as WebKitGTK) if they're missing. Keep the `./` in front
+     of the file name: without it, `apt` searches its online repositories for a package called
+     `codcel_0.2.0_amd64.deb` and fails.
+
+     Don't use `sudo dpkg -i`: it installs the package without its libraries. If you already did, run
+     `sudo apt install -f` to add them.
 
   3. Start **Codcel** from your applications menu, or run `codcel` in a terminal.
 
   To uninstall: `sudo apt remove codcel`
 
-  ### Fedora / RHEL (.rpm)
+  ### Fedora / RHEL / openSUSE (.rpm)
 
   1. Download `codcel-0.2.0-1.x86_64.rpm`.
-  2. Install the libraries Codcel needs, then the package:
+  2. Install it from the folder that contains the file. Your package manager also installs the libraries Codcel
+     needs (such as WebKitGTK) if they're missing:
 
      ```bash
-     sudo dnf install webkit2gtk4.1 libxdo
-     sudo dnf install ./codcel-0.2.0-1.x86_64.rpm
+     sudo dnf install ./codcel-0.2.0-1.x86_64.rpm      # Fedora, RHEL, Rocky, AlmaLinux
+     sudo zypper install ./codcel-0.2.0-1.x86_64.rpm   # openSUSE
      ```
+
+     On RHEL, Rocky and AlmaLinux, enable [EPEL](https://docs.fedoraproject.org/en-US/epel/) first: it provides
+     `libxdo`.
 
   3. Start **Codcel** from your applications menu, or run `codcel` in a terminal.
 
-  To uninstall: `sudo dnf remove codcel`
+  To uninstall: `sudo dnf remove codcel` (or `sudo zypper remove codcel` on openSUSE)
 
   ### Other distributions (.AppImage)
 
@@ -141,7 +148,9 @@
   ### Troubleshooting
 
   If Codcel doesn't start, run `codcel` (or the AppImage) from a terminal to see the error. A message such as
-  `error while loading shared libraries: libwebkit2gtk-4.1.so.0` or `libxdo.so.3` means one of the libraries above is
+  `error while loading shared libraries: libwebkit2gtk-4.1.so.0` or `libxdo.so.3` means a library is missing. The
+  `.deb` and `.rpm` packages install these for you when installed with `apt`, `dnf` or `zypper` as shown above; for the
+  AppImage, install WebKitGTK 4.1 and libxdo with your distribution's package manager.
 
   ---
 

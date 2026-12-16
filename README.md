@@ -16,12 +16,12 @@
   ### Windows
   - 👉 [Download x64](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
 
+  ### Linux
+  - 👉 [Download x64 (AppImage, .deb or .rpm)](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
+
   ### macOS
   - 👉 [Download for Apple Silicon (M1/M2/M3/M4..)](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
   - 👉 [Download for Intel](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
-
-  ### Linux
-  - 👉 [Download x64 (AppImage, .deb or .rpm)](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
 
   📝 See [RELEASES.md](./RELEASES.md) for what's new in each version.
 
@@ -68,6 +68,82 @@
   ---
 
   # Installation Instructions
+
+  ## Windows (x64)
+
+  Windows SmartScreen may show a warning if the application is not signed.
+
+  ### Windows Installation Steps
+
+  1. Download the `.exe` installer.
+  2. Double-click to run it.
+  3. If Windows shows a SmartScreen warning:
+     - Click **More info**
+     - Then click **Run anyway**
+
+  Codcel Desktop will install and can be launched from the Start Menu.
+
+  ---
+
+  ## Linux (x86_64)
+
+  
+  Codcel Desktop is available as a `.deb` package (Ubuntu, Debian, Linux Mint), an `.rpm` package (Fedora, RHEL,
+  openSUSE) and an `.AppImage` (most other distributions). It needs a recent distribution, such as Ubuntu 22.04 or
+  later, Debian 12 or later, or Fedora 37 or later, because it uses WebKitGTK 4.1 and OpenSSL 3.
+
+  ### Ubuntu / Debian (.deb)
+
+  1. Download `codcel_0.2.0_amd64.deb`.
+  2. Install the libraries Codcel needs, then the package. Run these in a terminal from the folder that contains the file:
+
+     ```bash
+     sudo apt update
+     sudo apt install libwebkit2gtk-4.1-0 libxdo3
+     sudo apt install ./codcel_0.2.0_amd64.deb
+     ```
+
+     Keep the `./` in front of the file name: without it, `apt` searches its online repositories for a package
+     called `codcel_0.2.0_amd64.deb` and fails.
+
+  3. Start **Codcel** from your applications menu, or run `codcel` in a terminal.
+
+  To uninstall: `sudo apt remove codcel`
+
+  ### Fedora / RHEL (.rpm)
+
+  1. Download `codcel-0.2.0-1.x86_64.rpm`.
+  2. Install the libraries Codcel needs, then the package:
+
+     ```bash
+     sudo dnf install webkit2gtk4.1 libxdo
+     sudo dnf install ./codcel-0.2.0-1.x86_64.rpm
+     ```
+
+  3. Start **Codcel** from your applications menu, or run `codcel` in a terminal.
+
+  To uninstall: `sudo dnf remove codcel`
+
+  ### Other distributions (.AppImage)
+
+  1. Download `codcel_0.2.0_x86_64.AppImage`.
+  2. Make it executable and run it:
+
+     ```bash
+     chmod +x codcel_0.2.0_x86_64.AppImage
+     ./codcel_0.2.0_x86_64.AppImage
+     ```
+
+  AppImages need FUSE 2, which newer distributions no longer install by default. If the AppImage fails with an error
+  mentioning `libfuse.so.2`, install it: `sudo apt install libfuse2t64` on Ubuntu 24.04 and later, or
+  `sudo apt install libfuse2` on Ubuntu 22.04.
+
+  ### Troubleshooting
+
+  If Codcel doesn't start, run `codcel` (or the AppImage) from a terminal to see the error. A message such as
+  `error while loading shared libraries: libwebkit2gtk-4.1.so.0` or `libxdo.so.3` means one of the libraries above is
+
+  ---
 
   ## macOS
 
@@ -133,84 +209,7 @@
   After that, Codcel Desktop will work normally without any further prompts until the next update.
 
   > **Note:** Once Codcel Desktop is signed with an Apple Developer certificate, this keychain prompt will no longer appear on updates. Until
-  then, this is simply macOS doing its job — keeping your credentials protected and making sure you consent before any app accesses them.
 
-  ---
-
-  ## Windows (x64)
-
-  Windows SmartScreen may show a warning if the application is not signed.
-
-  ### Windows Installation Steps
-
-  1. Download the `.exe` installer.
-  2. Double-click to run it.
-  3. If Windows shows a SmartScreen warning:
-     - Click **More info**
-     - Then click **Run anyway**
-
-  Codcel Desktop will install and can be launched from the Start Menu.
-  ---
-
-  ## Linux (x86_64)
-
-  
-  Codcel Desktop is available as a `.deb` package (Ubuntu, Debian, Linux Mint), an `.rpm` package (Fedora, RHEL,
-  openSUSE) and an `.AppImage` (most other distributions). It needs a recent distribution, such as Ubuntu 22.04 or
-  later, Debian 12 or later, or Fedora 37 or later, because it uses WebKitGTK 4.1 and OpenSSL 3.
-
-  ### Ubuntu / Debian (.deb)
-
-  1. Download `codcel_0.2.0_amd64.deb`.
-  2. Install the libraries Codcel needs, then the package. Run these in a terminal from the folder that contains the file:
-
-     ```bash
-     sudo apt update
-     sudo apt install libwebkit2gtk-4.1-0 libxdo3
-     sudo apt install ./codcel_0.2.0_amd64.deb
-     ```
-
-     Keep the `./` in front of the file name: without it, `apt` searches its online repositories for a package
-     called `codcel_0.2.0_amd64.deb` and fails.
-
-  3. Start **Codcel** from your applications menu, or run `codcel` in a terminal.
-
-  To uninstall: `sudo apt remove codcel`
-
-  ### Fedora / RHEL (.rpm)
-
-  1. Download `codcel-0.2.0-1.x86_64.rpm`.
-  2. Install the libraries Codcel needs, then the package:
-
-     ```bash
-     sudo dnf install webkit2gtk4.1 libxdo
-     sudo dnf install ./codcel-0.2.0-1.x86_64.rpm
-     ```
-
-  3. Start **Codcel** from your applications menu, or run `codcel` in a terminal.
-
-  To uninstall: `sudo dnf remove codcel`
-
-  ### Other distributions (.AppImage)
-
-  1. Download `codcel_0.2.0_x86_64.AppImage`.
-  2. Make it executable and run it:
-
-     ```bash
-     chmod +x codcel_0.2.0_x86_64.AppImage
-     ./codcel_0.2.0_x86_64.AppImage
-     ```
-
-  AppImages need FUSE 2, which newer distributions no longer install by default. If the AppImage fails with an error
-  mentioning `libfuse.so.2`, install it: `sudo apt install libfuse2t64` on Ubuntu 24.04 and later, or
-  `sudo apt install libfuse2` on Ubuntu 22.04.
-
-  ### Troubleshooting
-
-  If Codcel doesn't start, run `codcel` (or the AppImage) from a terminal to see the error. A message such as
-  `error while loading shared libraries: libwebkit2gtk-4.1.so.0` or `libxdo.so.3` means one of the libraries above is
-  missing: install it with the command for your distribution and try again.
-  
   ---
   
   ## Policies & Terms

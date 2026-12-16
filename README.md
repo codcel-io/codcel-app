@@ -155,24 +155,61 @@
   ## Linux (x86_64)
 
   
-  Linux distributions vary, but AppImage is broadly supported.
-  
-  ### Linux Installation Steps
-  
-  1. Download the `.AppImage` file.
-  2. Make it executable:
-  
-  ```bash
-  chmod +x Codcel-Desktop-Linux-x86_64.AppImage
-  ```
-  
-  3. Run it:
-  
-  ```bash
-  ./Codcel-Desktop-Linux-x86_64.AppImage
-  ```
-  
-  Some desktop environments may prompt you to trust the file on first launch.
+  Codcel Desktop is available as a `.deb` package (Ubuntu, Debian, Linux Mint), an `.rpm` package (Fedora, RHEL,
+  openSUSE) and an `.AppImage` (most other distributions). It needs a recent distribution, such as Ubuntu 22.04 or
+  later, Debian 12 or later, or Fedora 37 or later, because it uses WebKitGTK 4.1 and OpenSSL 3.
+
+  ### Ubuntu / Debian (.deb)
+
+  1. Download `codcel_0.2.0_amd64.deb`.
+  2. Install the libraries Codcel needs, then the package. Run these in a terminal from the folder that contains the file:
+
+     ```bash
+     sudo apt update
+     sudo apt install libwebkit2gtk-4.1-0 libxdo3
+     sudo apt install ./codcel_0.2.0_amd64.deb
+     ```
+
+     Keep the `./` in front of the file name: without it, `apt` searches its online repositories for a package
+     called `codcel_0.2.0_amd64.deb` and fails.
+
+  3. Start **Codcel** from your applications menu, or run `codcel` in a terminal.
+
+  To uninstall: `sudo apt remove codcel`
+
+  ### Fedora / RHEL (.rpm)
+
+  1. Download `codcel-0.2.0-1.x86_64.rpm`.
+  2. Install the libraries Codcel needs, then the package:
+
+     ```bash
+     sudo dnf install webkit2gtk4.1 libxdo
+     sudo dnf install ./codcel-0.2.0-1.x86_64.rpm
+     ```
+
+  3. Start **Codcel** from your applications menu, or run `codcel` in a terminal.
+
+  To uninstall: `sudo dnf remove codcel`
+
+  ### Other distributions (.AppImage)
+
+  1. Download `codcel_0.2.0_x86_64.AppImage`.
+  2. Make it executable and run it:
+
+     ```bash
+     chmod +x codcel_0.2.0_x86_64.AppImage
+     ./codcel_0.2.0_x86_64.AppImage
+     ```
+
+  AppImages need FUSE 2, which newer distributions no longer install by default. If the AppImage fails with an error
+  mentioning `libfuse.so.2`, install it: `sudo apt install libfuse2t64` on Ubuntu 24.04 and later, or
+  `sudo apt install libfuse2` on Ubuntu 22.04.
+
+  ### Troubleshooting
+
+  If Codcel doesn't start, run `codcel` (or the AppImage) from a terminal to see the error. A message such as
+  `error while loading shared libraries: libwebkit2gtk-4.1.so.0` or `libxdo.so.3` means one of the libraries above is
+  missing: install it with the command for your distribution and try again.
   
   ---
   

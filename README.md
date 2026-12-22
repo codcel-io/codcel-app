@@ -38,14 +38,14 @@
   ## 🚀 Latest Downloads
 
   ### Windows
-  - 👉 [Download x64](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
+  - 👉 [Download x64](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.1)
 
   ### Linux
-  - 👉 [Download x64 (AppImage, .deb or .rpm)](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
+  - 👉 [Download x64 (AppImage, .deb or .rpm)](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.1)
 
   ### macOS
-  - 👉 [Download for Apple Silicon (M1/M2/M3/M4..)](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
-  - 👉 [Download for Intel](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.0)
+  - 👉 [Download for Apple Silicon (M1/M2/M3/M4..)](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.1)
+  - 👉 [Download for Intel](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.1)
 
   📝 See [RELEASES.md](./RELEASES.md) for what's new in each version.
 
@@ -118,17 +118,17 @@
 
   ### Ubuntu / Debian (.deb)
 
-  1. Download `codcel_0.2.0_amd64.deb`.
+  1. Download `codcel_0.2.1_amd64.deb`.
   2. Install it. Run these in a terminal from the folder that contains the file:
 
      ```bash
      sudo apt update
-     sudo apt install ./codcel_0.2.0_amd64.deb
+     sudo apt install ./codcel_0.2.1_amd64.deb
      ```
 
      `apt` also installs the libraries Codcel needs (such as WebKitGTK) if they're missing. Keep the `./` in front
      of the file name: without it, `apt` searches its online repositories for a package called
-     `codcel_0.2.0_amd64.deb` and fails.
+     `codcel_0.2.1_amd64.deb` and fails.
 
      Don't use `sudo dpkg -i`: it installs the package without its libraries. If you already did, run
      `sudo apt install -f` to add them.
@@ -139,13 +139,13 @@
 
   ### Fedora / RHEL / openSUSE (.rpm)
 
-  1. Download `codcel-0.2.0-1.x86_64.rpm`.
+  1. Download `codcel-0.2.1-1.x86_64.rpm`.
   2. Install it from the folder that contains the file. Your package manager also installs the libraries Codcel
      needs (such as WebKitGTK) if they're missing:
 
      ```bash
-     sudo dnf install ./codcel-0.2.0-1.x86_64.rpm      # Fedora, RHEL, Rocky, AlmaLinux
-     sudo zypper install ./codcel-0.2.0-1.x86_64.rpm   # openSUSE
+     sudo dnf install ./codcel-0.2.1-1.x86_64.rpm      # Fedora, RHEL, Rocky, AlmaLinux
+     sudo zypper install ./codcel-0.2.1-1.x86_64.rpm   # openSUSE
      ```
 
      On RHEL, Rocky and AlmaLinux, enable [EPEL](https://docs.fedoraproject.org/en-US/epel/) first: it provides
@@ -157,12 +157,12 @@
 
   ### Other distributions (.AppImage)
 
-  1. Download `codcel_0.2.0_x86_64.AppImage`.
+  1. Download `codcel_0.2.1_x86_64.AppImage`.
   2. Make it executable and run it:
 
      ```bash
-     chmod +x codcel_0.2.0_x86_64.AppImage
-     ./codcel_0.2.0_x86_64.AppImage
+     chmod +x codcel_0.2.1_x86_64.AppImage
+     ./codcel_0.2.1_x86_64.AppImage
      ```
 
   AppImages need FUSE 2, which newer distributions no longer install by default. If the AppImage fails with an error

@@ -5,6 +5,25 @@ For binary downloads, see the [README](./README.md) or visit the [releases page]
 
 ---
 
+## release-0.2.1
+_The "steadier servers" release._
+
+Codcel Desktop 0.2.1 is a small release of fixes. The generated Java and Kotlin servers are more reliable, the Dioxus web interface builds on Windows with shorter paths, and Linux packages now install the libraries the app needs.
+
+### Improvements
+- **Steadier Java and Kotlin servers** — Generated servers read the request body on endpoints without inputs. Before, a client that sent a body, such as `{}`, could now and then get "Connection reset" or a "Content-Length mismatch" instead of the response.
+- **Shorter Dioxus folder name** — The generated web interface is now in `<project>-dx-ui` instead of `<project>-dioxus-fullstack`. The shorter name keeps build paths under the 260-character limit of the Windows linker. Its README explains what to do if the limit is still reached, and that the "dx and dioxus versions are incompatible!" message from a newer 0.7 `dx` is harmless when the build succeeds.
+- **Text that compiles** — In the Dioxus web interface, default and test text with quotes or backslashes, such as a Windows path, is now written correctly into the code. In the xlwings Excel add-ins, an input named after a Python keyword gets a valid variable name (`not` becomes `not_`).
+- **Cleaner WebAssembly library** — Cells that only a left-out combined output uses are no longer written to the WebAssembly library, so it builds without warnings about unused functions.
+- **Linux packages** — The `.deb` and `.rpm` packages now name the libraries the app needs, so the package manager installs them with the app.
+- **US formatting by default** — Without saved settings, numbers use a decimal point, a thousands comma and the `$` symbol.
+- **Update offers** — The app offers an update only when the latest release is newer than the version you have.
+- **Up-to-date packages** — Generated projects use updated library versions.
+
+[Download release-0.2.1 →](https://github.com/codcel-io/codcel-app/releases/tag/release-0.2.1)
+
+---
+
 ## release-0.2.0
 _The "bring your VBA" release._
 
